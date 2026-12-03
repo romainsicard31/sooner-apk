@@ -1,0 +1,38 @@
+fait:
+  fields:
+    note:
+      required: true
+      example: "Poubelles"
+      selector:
+        text:
+avancer:
+  fields:
+    note:
+      required: true
+      example: "Lave-vaisselle"
+      selector:
+        text:
+etape:
+  fields:
+    note:
+      required: true
+      example: "Lave-vaisselle"
+      selector:
+        text:
+    etape:
+      required: true
+      example: "Lancé"
+      selector:
+        text:
+ajouter:
+  fields:
+    note:
+      required: true
+      example: "Courses"
+      selector:
+        text:
+    texte:
+      required: true
+      example: "lait"
+      selector:
+        text:
