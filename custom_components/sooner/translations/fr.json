@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Relier Sooner",
+        "description": "Dans Sooner : Réglages › Home Assistant › Relier dans Home Assistant, puis copie le code et colle-le ici.",
+        "data": {
+          "code": "Code de liaison"
+        }
+      }
+    },
+    "error": {
+      "refus": "{details}"
+    },
+    "abort": {
+      "already_configured": "Ce compte Sooner est déjà relié (le code a été mis à jour)."
+    }
+  },
+  "services": {
+    "fait": {
+      "name": "Marquer fait",
+      "description": "Un rappel « Au quotidien » fait pour aujourd’hui (un cycle passe au moment suivant).",
+      "fields": {
+        "note": {
+          "name": "Au quotidien",
+          "description": "Le titre, tel que dans Sooner (accents et emoji facultatifs)."
+        }
+      }
+    },
+    "avancer": {
+      "name": "Étape suivante",
+      "description": "Un cycle « Au quotidien » passe au moment suivant.",
+      "fields": {
+        "note": {
+          "name": "Au quotidien",
+          "description": "Le titre, tel que dans Sooner."
+        }
+      }
+    },
+    "etape": {
+      "name": "Aller au moment",
+      "description": "Un cycle « Au quotidien » va à ce moment-là.",
+      "fields": {
+        "note": {
+          "name": "Au quotidien",
+          "description": "Le titre, tel que dans Sooner."
+        },
+        "etape": {
+          "name": "Moment",
+          "description": "Le nom du moment (par exemple « Lancé »)."
+        }
+      }
+    },
+    "ajouter": {
+      "name": "Ajouter à une liste",
+      "description": "Ajoute un élément à une liste « Au quotidien ».",
+      "fields": {
+        "note": {
+          "name": "Liste",
+          "description": "Le titre, tel que dans Sooner."
+        },
+        "texte": {
+          "name": "Élément",
+          "description": "Ce qu’il faut ajouter."
+        }
+      }
+    }
+  }
+}
