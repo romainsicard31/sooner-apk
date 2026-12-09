@@ -2,7 +2,7 @@
 
 Chaque « Au quotidien » devient un appareil, avec son état, et selon sa famille un bouton (« Fait », « Étape
 suivante ») et une liste de moments. Un « Au quotidien » créé plus tard dans Sooner apparaît tout seul à la
-mise à jour suivante (chaque minute) ; un supprimé disparaît.
+mise à jour suivante (toutes les 5 minutes) ; un supprimé disparaît (absent de deux relevés réussis de suite).
 """
 
 from __future__ import annotations
@@ -39,6 +39,7 @@ class CoordinateurSooner(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
         )
         self.api = api
         self.entry = entry
+        self.absents: set[str] = set()  # appareils absents du dernier relevé réussi
 
     async def _async_update_data(self) -> dict[str, dict[str, Any]]:
         try:
@@ -77,14 +78,22 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     @callback
     def _ranger() -> None:
-        """Retire les appareils des « Au quotidien » supprimés dans Sooner."""
-        if not coordinateur.last_update_success or coordinateur.data is None:
+        """Retire les appareils des « Au quotidien » supprimés dans Sooner.
+
+        Seulement après deux relevés réussis de suite sans eux : une réponse incomplète ne doit jamais effacer
+        des appareils (et leurs noms, pièces, automatisations).
+        """
+        if not coordinateur.last_update_success or not coordinateur.data:
             return
         registre = dr.async_get(hass)
+        absents: set[str] = set()
         for appareil in dr.async_entries_for_config_entry(registre, entry.entry_id):
             ids = {i for (d, i) in appareil.identifiers if d == DOMAIN}
             if ids and not ids & coordinateur.data.keys():
-                registre.async_update_device(appareil.id, remove_config_entry_id=entry.entry_id)
+                absents.add(appareil.id)
+                if appareil.id in coordinateur.absents:
+                    registre.async_remove_device(appareil.id)
+        coordinateur.absents = absents
 
     entry.async_on_unload(coordinateur.async_add_listener(_ranger))
     await hass.config_entries.async_forward_entry_setups(entry, PLATEFORMES)
